@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "129835253467",
+    "project_id": "noteapp12-c9e08",
+    "storage_bucket": "noteapp12-c9e08.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:129835253467:android:7b48267b359981f28456fe",
+        "android_client_info": {
+          "package_name": "com.ru.app.kubik.lesson3_m12"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "129835253467-d6s6l5urnse8sbd679pogu298ncfsrrh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ru.app.kubik.lesson3_m12",
+            "certificate_hash": "a74e9891f07b4e8fd84f2e4d734391dfce93db46"
+          }
+        },
+        {
+          "client_id": "129835253467-iet6bvekh4q0li506ghos87u8glaegtc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7cNg8dj9cP1d4FMIJkHCSaZn6HNHHnRo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "129835253467-iet6bvekh4q0li506ghos87u8glaegtc.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
