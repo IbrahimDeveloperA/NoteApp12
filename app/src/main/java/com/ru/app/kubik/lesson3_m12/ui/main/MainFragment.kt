@@ -7,11 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.navigation.fragment.findNavController
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
 import com.ru.app.kubik.lesson3_m12.App
-import com.ru.app.kubik.lesson3_m12.R
 import com.ru.app.kubik.lesson3_m12.data.local.Pref
 import com.ru.app.kubik.lesson3_m12.data.models.TaskModel
 import com.ru.app.kubik.lesson3_m12.databinding.FragmentMainBinding
@@ -38,9 +34,11 @@ class MainFragment : Fragment() {
         getList()
 
         binding.btnSave.setOnClickListener {
-            val auth : FirebaseAuth = Firebase.auth;
-            auth.signOut();
-//            findNavController().navigate(R.id.detailFragment2)
+            findNavController().navigate(
+                MainFragmentDirections.actionMainFragmentToDetailFragment(
+                    null
+                )
+            )
         }
     }
 
@@ -65,8 +63,10 @@ class MainFragment : Fragment() {
     }
 
     private fun onClick(taskModel: TaskModel) {
-        val bundle = Bundle()
-        bundle.putSerializable("key", taskModel)
-        findNavController().navigate(R.id.detailFragment2, bundle)
+        findNavController().navigate(
+            MainFragmentDirections.actionMainFragmentToDetailFragment(
+                taskModel
+            )
+        )
     }
 }

@@ -6,8 +6,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import com.ru.app.kubik.lesson3_m12.App
-import com.ru.app.kubik.lesson3_m12.R
 import com.ru.app.kubik.lesson3_m12.data.models.TaskModel
 import com.ru.app.kubik.lesson3_m12.databinding.FragmentDetailBinding
 import java.time.LocalDate
@@ -15,6 +15,7 @@ import java.time.LocalDate
 class DetailFragment : Fragment() {
 
     private lateinit var binding: FragmentDetailBinding
+    private val args: DetailFragmentArgs by navArgs<DetailFragmentArgs>()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -26,9 +27,10 @@ class DetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         val currentDate = LocalDate.now()
-        binding.tvDate.text  = currentDate.toString();
-        val taskModel: TaskModel? = arguments?.getSerializable("key") as TaskModel?
+        binding.tvDate.text = currentDate.toString()
+        val taskModel: TaskModel? = args.taskModel
         if (taskModel != null) {
             binding.etValue.setText(taskModel.title)
             binding.etDesc.setText(taskModel.desc)

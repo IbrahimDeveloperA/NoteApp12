@@ -2,25 +2,26 @@ package com.ru.app.kubik.lesson3_m12.data.local
 
 import android.content.Context
 import android.content.Context.MODE_PRIVATE
+import androidx.core.content.edit
 
 class Pref(context: Context) {
 
     private val pref = context.getSharedPreferences("Key", MODE_PRIVATE)
 
-    fun saveValue(text: String) {
-        pref.edit().putString("key_value", text).apply()
+    fun setValue(value: Int) {
+        pref.edit { putInt("key", value) }
     }
 
-    fun getValue(): String? {
-        return pref.getString("key_value", "first_value")
+    fun getValue(): Int? {
+        return pref.getInt("key", 0);
     }
 
-    fun saveBoard(value: Boolean) {
-        pref.edit().putBoolean("on_board", value).apply()
+    fun getBoard(): Boolean{
+        return pref.getBoolean("board", false);
     }
 
-    fun getBoard(): Boolean {
-        return pref.getBoolean("on_board", false)
+    fun saveBoard(value: Boolean){
+        pref.edit { putBoolean("board", value) };
     }
 
 }

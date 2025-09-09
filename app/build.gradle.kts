@@ -4,16 +4,18 @@ plugins {
 //  id("com.google.devtools.ksp") version "2.0.21-1.0.27" apply true
   id("org.jetbrains.kotlin.kapt") // ✅
   id("com.google.gms.google-services")
+  id("androidx.navigation.safeargs.kotlin")
+  id("kotlin-kapt")
 }
 
 android {
   namespace = "com.ru.app.kubik.lesson3_m12"
-  compileSdk = 35
+  compileSdk = 36
 
   defaultConfig {
     applicationId = "com.ru.app.kubik.lesson3_m12"
     minSdk = 28
-    targetSdk = 35
+    targetSdk = 36
     versionCode = 1
     versionName = "1.0"
 
